@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aksara Edukasindo — Magic RPM V2</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #0f172a; }
+    iframe { width: 100%; height: 100%; border: none; display: block; }
+    #fsBtn {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.82);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    #fsBtn:hover { background: #4f46e5; transform: scale(1.04); }
+  </style>
+</head>
+<body>
+  <iframe
+    id="appFrame"
+    src="LINK_WEB_APP_GAS_ANDA"
+    allow="fullscreen; clipboard-read; clipboard-write"
+    allowfullscreen
+  ></iframe>
+
+  <button id="fsBtn" onclick="toggleFullScreen()">⛶ Layar Penuh</button>
+
+  <script>
+    function toggleFullScreen() {
+      const btn = document.getElementById('fsBtn');
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().then(() => {
+          btn.textContent = '✕ Keluar Layar Penuh';
+        }).catch(() => {
+          alert('Tekan tombol F11 di keyboard untuk masuk mode Layar Penuh.');
+        });
+      } else {
+        document.exitFullscreen().then(() => {
+          btn.textContent = '⛶ Layar Penuh';
+        });
+      }
+    }
+    document.addEventListener('fullscreenchange', () => {
+      const btn = document.getElementById('fsBtn');
+      btn.textContent = document.fullscreenElement ? '✕ Keluar Layar Penuh' : '⛶ Layar Penuh';
+    });
+  </script>
+</body>
+</html>
